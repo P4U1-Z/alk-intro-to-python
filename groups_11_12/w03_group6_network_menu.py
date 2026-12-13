@@ -39,6 +39,8 @@ class NetworkMenu(ImageAnalysis):
             ValueError: if fewer than 2 networks are given
         """
         super().__init__(images, labels)
+        if not isinstance(networks, dict):
+            raise TypeError("networks must be a dict {name: network}")
         if len(networks) < 2:
             raise ValueError("a menu needs at least 2 networks")
         self.networks = {name: self.check_network(network) for name, network in networks.items()}
